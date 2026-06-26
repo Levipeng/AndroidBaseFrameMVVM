@@ -30,3 +30,6 @@ include(
     ":lib_common",
     ":module_home"
 )
+include(":module_main")
+include(":module_sub")
+include(":module_me")

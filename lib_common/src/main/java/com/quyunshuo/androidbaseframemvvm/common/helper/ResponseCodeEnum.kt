@@ -29,15 +29,16 @@ interface IResponseCode {
  */
 enum class ResponseCodeEnum : IResponseCode {
 
-    // 通用异常
-    ERROR {
-        override fun getCode() = 100
-        override fun getMessage() = "处理失败"
+    NOT_LOGIN_ERROR {
+        override fun getCode() = -1001
+        override fun getMessage() = "未登录"
     },
-
-    // 成功
+    ERROR {
+        override fun getCode() = -1
+        override fun getMessage() = ""
+    },
     SUCCESS {
-        override fun getCode() = 200
-        override fun getMessage() = "成功"
+        override fun getCode() = 0
+        override fun getMessage() = ""
     }
 }

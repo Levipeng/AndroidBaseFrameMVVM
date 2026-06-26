@@ -13,6 +13,9 @@ import com.quyunshuo.androidbaseframemvvm.base.utils.ForegroundBackgroundObserve
 import com.quyunshuo.androidbaseframemvvm.base.utils.ProcessUtils
 import com.quyunshuo.androidbaseframemvvm.base.utils.SpUtils
 import com.quyunshuo.androidbaseframemvvm.base.utils.network.NetworkStateClient
+import com.quyunshuo.androidbaseframemvvm.common.helper.ResponseCodeEnum
+import com.quyunshuo.androidbaseframemvvm.common.helper.ResponseErrorRegistry
+import com.quyunshuo.androidbaseframemvvm.base.utils.toast
 import com.tencent.bugly.crashreport.CrashReport
 import com.tencent.smtt.export.external.TbsCoreSettings
 import com.tencent.smtt.sdk.QbSdk
@@ -64,6 +67,7 @@ class CommonApplication : ApplicationLifecycle, ForegroundBackgroundObserver {
             list.add { initMMKV() }
             list.add { initARouter() }
             list.add { initNetworkStateClient() }
+            list.add { initResponseErrorHandler() }
         }
         list.add { initTencentBugly() }
         return list
@@ -83,6 +87,21 @@ class CommonApplication : ApplicationLifecycle, ForegroundBackgroundObserver {
     private fun initNetworkStateClient(): String {
         NetworkStateClient.register()
         return "NetworkStateClient -->> init complete"
+    }
+
+    /**
+     * 注册响应 code 统一处理动作
+     * 将需要框架统一处理的业务码注册到 [ResponseErrorRegistry]，
+     * 后续在 [com.quyunshuo.androidbaseframemvvm.common.helper.responseCodeExceptionHandler] 中查表分发。
+     * 新增业务码只需在此处追加注册即可。
+     */
+    private fun initResponseErrorHandler(): String {
+        // 未登录：弹提示并视为已处理（终止后续 emit）
+        ResponseErrorRegistry.register(ResponseCodeEnum.NOT_LOGIN_ERROR.getCode()) { _, _ ->
+            toast(ResponseCodeEnum.NOT_LOGIN_ERROR.getMessage())
+            true
+        }
+        return "ResponseErrorHandler -->> init complete"
     }
 
     /**

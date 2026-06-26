@@ -2,4 +2,6 @@
 <resources>
     <!--  主题色  -->
     <color name="common_theme">#00BCD4</color>
+    <!--  背景色  -->
+    <color name="common_background">#EFEEEE</color>
 </resources>

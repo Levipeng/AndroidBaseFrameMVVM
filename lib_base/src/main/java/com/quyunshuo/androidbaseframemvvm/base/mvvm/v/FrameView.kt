@@ -12,11 +12,6 @@ import androidx.viewbinding.ViewBinding
 interface FrameView<VB : ViewBinding> {
 
     /**
-     * 创建 [ViewBinding] 实例
-     */
-    fun createVB(): VB
-
-    /**
      * 初始化 View
      */
     fun VB.initView()

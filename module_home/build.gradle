@@ -1,3 +1,4 @@
+import com.quyunshuo.androidbaseframemvvm.buildsrc.DependencyConfig
 import com.quyunshuo.androidbaseframemvvm.buildsrc.ProjectBuildConfig
 
 //****************************************
@@ -20,4 +21,8 @@ apply from: '../base_module.gradle'
 android {
     resourcePrefix "home_"
     namespace 'com.quyunshuo.module.home'
+}
+
+dependencies {
+    implementation DependencyConfig.GitHub.Banner
 }
